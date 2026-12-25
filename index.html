@@ -394,7 +394,7 @@ Nhìn lại chặng đường đã qua, từ một người từng mất phươn
                 <div class="section-head section-head--center">
                     <span class="eyebrow">Lời cảm ơn</span>
                     <h2 class="section-title">Cảm ơn những người đã đi cùng mình</h2>
-                    <p class="section-desc">[Một hai câu mở đầu: bốn năm qua mình không đi một mình.]</p>
+                    <p class="section-desc">Nhìn lại chặng đường bốn năm vừa qua, mình nhận ra rằng bản thân chưa bao giờ phải bước đi một mình. Trên hành trình ấy, luôn có gia đình, thầy cô, bạn bè và những người đã yêu thương, tin tưởng, giúp đỡ và đồng hành cùng mình. Mỗi người đều để lại một dấu ấn riêng, góp phần tạo nên phiên bản mình của ngày hôm nay.</p>
                 </div>
 
                 <div class="thanks-grid">
@@ -624,6 +624,36 @@ Cảm ơn vì đã là một phần trong hành trình trưởng thành của m�
 
     <script src="js/projects-data.js"></script>
     <script src="js/main.js"></script>
-    
+    <script src="js/security.js"></script>
+        <!-- Basic Website Protection -->
+    <script>
+    (() => {
+        'use strict';
+
+        // Chặn phím tắt DevTools
+        document.addEventListener('keydown', (event) => {
+            const key = event.key.toLowerCase();
+
+            const blocked =
+                key === 'f12' ||
+                (event.ctrlKey && event.shiftKey &&
+                    ['i', 'j', 'c'].includes(key)) ||
+                (event.ctrlKey && key === 'u') ||
+                (event.metaKey && event.altKey &&
+                    ['i', 'j', 'c'].includes(key));
+
+            if (blocked) {
+                event.preventDefault();
+                event.stopPropagation();
+            }
+        }, true);
+
+        // Chặn chuột phải
+        document.addEventListener('contextmenu', (event) => {
+            event.preventDefault();
+        }, true);
+
+    })();
+    </script>
 </body>
 </html>
