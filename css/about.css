@@ -1,0 +1,25 @@
+/* ===== ABOUT + ALBUM ẢNH XẾP CHỒNG ===== */
+.about-grid{display:grid;gap:2.5rem;align-items:start}
+@media(min-width:1024px){.about-grid{grid-template-columns:7fr 5fr}}
+.about-text{display:flex;flex-direction:column;gap:1.25rem;color:var(--soft);line-height:1.75}
+
+.deck{display:flex;flex-direction:column;align-items:center;gap:1rem}
+.deck-wrap{width:100%;max-width:24rem}
+.deck-stage{position:relative;display:block;width:100%;aspect-ratio:4/5;border-radius:1.5rem;cursor:pointer}
+.deck-stage:focus-visible{outline:2px solid var(--brand);outline-offset:4px}
+.deck-card{position:absolute;inset:0;display:block;border-radius:1.5rem;overflow:hidden;border:4px solid var(--surface);background:var(--border);box-shadow:0 25px 50px -12px rgba(0,0,0,.3);transition:transform .5s cubic-bezier(.4,0,.2,1),opacity .5s}
+.deck-card img,.album-tile img{width:100%;height:100%;object-fit:cover}
+.deck-hint{text-align:center;font-size:.875rem;color:var(--muted);margin-top:1.5rem}
+.deck-album{width:100%}
+.about-grid{align-items:center}
+.album-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.75rem}
+.album-tile .deck-caption{padding:2rem .625rem .625rem;font-size:.75rem}
+
+/* Khi đã lật hết ảnh: chữ và album giãn ra hết chiều ngang */
+.about-grid.is-album .about-text,
+.about-grid.is-album .deck{grid-column:1/-1}
+.album-tile.is-in{opacity:1;transform:none}
+.album-tile .deck-caption{padding:2rem .625rem .625rem;font-size:.75rem}
+.deck-reset-wrap{text-align:center;margin-top:2rem}
+.deck-reset{display:inline-flex;align-items:center;gap:.5rem;padding:.625rem 1.25rem;border-radius:.75rem;background:var(--surface);border:1px solid var(--border);color:var(--heading);font-size:.875rem;font-weight:600;transition:border-color .2s}
+.deck-reset:hover{border-color:var(--brand)}

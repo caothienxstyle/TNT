@@ -1,0 +1,24 @@
+/* ===== LỜI CẢM ƠN ===== */
+.thanks-grid{display:grid;gap:1.5rem;align-items:start}
+@media(min-width:700px){.thanks-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1024px){.thanks-grid{grid-template-columns:repeat(3,1fr)}}
+
+.thanks-card{display:flex;flex-direction:column;gap:1.25rem;padding:1.25rem;transition:transform .3s}
+.thanks-card:hover{transform:translateY(-4px)}
+.thanks-card .stage-photos img{border-radius:1rem;border-width:3px}
+
+.thanks-role{display:inline-flex;align-items:center;gap:.5rem;padding:.25rem .75rem;margin-bottom:.75rem;border-radius:999px;background:#fff1f2;color:#e11d48;font-size:.75rem;font-weight:600}
+html.dark .thanks-role{background:rgba(244,63,94,.12);color:#fb7185}
+.thanks-name{font-weight:700;font-size:1.25rem;color:var(--heading)}
+.thanks-msg{margin-top:.5rem;color:var(--soft);font-size:.9375rem;line-height:1.75}
+
+.thanks-end{margin-top:3rem;text-align:center;color:var(--muted)}
+.thanks-end i{margin-right:.5rem;color:#e11d48}
+
+/* Thẻ gia đình: rộng hết hàng, ảnh bên trái, chữ bên phải */
+@media(min-width:700px){
+  .thanks-card--featured{grid-column:1/-1;flex-direction:row;align-items:center;gap:2rem;padding:1.5rem}
+  .thanks-card--featured .stage-photos{flex:0 0 52%;min-width:0}
+  .thanks-card--featured .thanks-body{flex:1}
+  .thanks-card--featured .thanks-name{font-size:1.5rem}
+}

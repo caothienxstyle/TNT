@@ -1,0 +1,40 @@
+/* ===== HERO ===== */
+.hero{position:relative;overflow:hidden;padding:7rem 0 5rem}
+@media(min-width:640px){.hero{padding:9rem 0 7rem}}
+.hero-glow{position:absolute;top:5rem;left:50%;transform:translateX(-50%);width:600px;max-width:100%;height:350px;background:rgba(59,130,246,.12);filter:blur(120px);border-radius:50%;pointer-events:none;z-index:-1}
+.hero-grid{display:grid;gap:3rem;align-items:center}
+@media(min-width:1024px){.hero-grid{grid-template-columns:7fr 5fr;gap:2rem}}
+.hero-content{text-align:center}
+@media(min-width:1024px){.hero-content{text-align:left}}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.375rem .875rem;border-radius:999px;background:var(--brand-soft);border:1px solid rgba(59,130,246,.25);color:var(--brand-soft-text);font-size:.8rem;font-weight:500;margin-bottom:1.5rem}
+.pulse-dot{position:relative;width:.5rem;height:.5rem;border-radius:50%;background:#10b981}
+.pulse-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:#34d399;animation:ping 1.4s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{75%,100%{transform:scale(2.4);opacity:0}}
+.hero-hello{color:var(--muted);font-weight:500;font-size:1.05rem;margin-bottom:.5rem}
+.hero-name{font-weight:800;font-size:2.25rem;line-height:1.15;letter-spacing:-.02em;color:var(--heading);margin-bottom:1rem}
+@media(min-width:640px){.hero-name{font-size:3rem}}
+@media(min-width:1024px){.hero-name{font-size:3.75rem}}
+.hero-role{font-weight:600;font-size:1.25rem;color:var(--brand-text);margin-bottom:1.5rem}
+@media(min-width:640px){.hero-role{font-size:1.5rem}}
+.hero-desc{color:var(--soft);font-size:1.05rem;line-height:1.7;max-width:42rem;margin:0 auto 2rem}
+@media(min-width:1024px){.hero-desc{margin-left:0}}
+.hero-cta{display:flex;justify-content:center;margin-bottom:2.5rem}
+@media(min-width:1024px){.hero-cta{justify-content:flex-start}}
+.hero-social{display:flex;align-items:center;justify-content:center;gap:1rem}
+@media(min-width:1024px){.hero-social{justify-content:flex-start}}
+.hero-social-label{font-size:.75rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.social-link{width:2.5rem;height:2.5rem;border-radius:.75rem;background:var(--surface);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--soft);transition:all .2s}
+.social-link:hover{color:var(--brand-text);border-color:var(--brand)}
+.portrait{position:relative;width:16rem;height:16rem;margin:0 auto}
+@media(min-width:640px){.portrait{width:20rem;height:20rem}}
+@media(min-width:1024px){.portrait{width:22.5rem;height:22.5rem}}
+.portrait-back,.portrait-frame{position:absolute;inset:0;border-radius:1.5rem}
+.portrait-back{background:linear-gradient(45deg,#2563eb,#6366f1);transform:rotate(6deg);opacity:.15}
+.portrait-frame{border:1px solid var(--border);background:var(--surface);transform:rotate(-3deg)}
+.portrait-photo{position:relative;width:100%;height:100%;border-radius:1.5rem;overflow:hidden;border:2px solid var(--surface);box-shadow:var(--shadow);background:var(--border)}
+.portrait-photo img{width:100%;height:100%;object-fit:cover}
+.portrait-badge{position:absolute;bottom:-1.25rem;left:-1rem;display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem;border-radius:1rem;background:var(--surface);border:1px solid var(--border);box-shadow:0 10px 25px -8px rgba(0,0,0,.2)}
+@media(min-width:640px){.portrait-badge{left:-1.5rem}}
+.portrait-badge .icon-box{width:2.5rem;height:2.5rem;font-size:1.1rem}
+.portrait-badge small{display:block;font-size:.75rem;color:var(--muted)}
+.portrait-badge strong{font:700 .875rem var(--font-head);color:var(--heading)}

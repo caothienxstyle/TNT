@@ -1,0 +1,332 @@
+
+/* ===== THỰC TẬP & LÀM VIỆC – MODERN TIMELINE ===== */
+
+.timeline {
+    position: relative;
+    max-width: 56rem;
+    margin-left: 1rem;
+    padding: .25rem 0 .25rem 0;
+    border-left: 2px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+/* ===== JOB ITEM ===== */
+
+.job {
+    position: relative;
+    padding: 1.25rem 1.5rem 1.5rem 2rem;
+    margin-left: 0;
+    border: 1px solid transparent;
+    border-radius: 1rem;
+    transition:
+        background .3s ease,
+        border-color .3s ease,
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.job:hover {
+    background: var(--chip);
+    border-color: var(--border);
+    transform: translateX(5px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .045);
+}
+
+html.dark .job:hover {
+    box-shadow: 0 8px 28px rgba(0, 0, 0, .15);
+}
+
+/* ===== TIMELINE DOT ===== */
+
+.job-dot {
+    position: absolute;
+    left: -9px;
+    top: 1.6rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: #cbd5e1;
+    border: 3px solid var(--ring);
+    box-shadow: 0 0 0 3px var(--border);
+    transition: all .3s ease;
+    z-index: 2;
+}
+
+html.dark .job-dot {
+    background: #475569;
+}
+
+.job:hover .job-dot {
+    transform: scale(1.2);
+}
+
+.job--current .job-dot {
+    background: var(--brand);
+    box-shadow:
+        0 0 0 4px var(--ring),
+        0 0 0 7px color-mix(in srgb, var(--brand) 15%, transparent);
+}
+
+/* ===== JOB HEADER ===== */
+
+.job-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    margin-bottom: .5rem;
+}
+
+.job-title {
+    font-weight: 750;
+    font-size: 1.2rem;
+    line-height: 1.4;
+    letter-spacing: -.025em;
+    color: var(--heading);
+    transition: color .25s ease;
+}
+
+.job:hover .job-title {
+    color: var(--brand);
+}
+
+/* ===== STATUS BADGE ===== */
+
+.job-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: .375rem;
+    padding: .35rem .85rem;
+    border-radius: 999px;
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: .01em;
+    background: var(--chip);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.job--current .job-badge {
+    background: var(--brand-soft);
+    border-color: transparent;
+    color: var(--brand-soft-text);
+    font-weight: 700;
+}
+
+/* ===== COMPANY ===== */
+
+.job-company {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+    font-size: .9rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 1rem;
+}
+
+.job--current .job-company {
+    color: var(--brand-text);
+}
+
+/* ===== JOB TYPE ===== */
+
+.job-type {
+    display: inline-flex;
+    align-items: center;
+    padding: .25rem .7rem;
+    margin-right: .375rem;
+    border-radius: 999px;
+    background: var(--chip);
+    border: 1px solid var(--border);
+    color: var(--soft);
+    font-size: .7rem;
+    font-weight: 650;
+    letter-spacing: .025em;
+    transition: all .25s ease;
+}
+
+.job-type--work {
+    background: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #059669;
+}
+
+html.dark .job-type--work {
+    background: rgba(16, 185, 129, .12);
+    border-color: rgba(16, 185, 129, .25);
+    color: #34d399;
+}
+
+/* ===== JOB DESCRIPTION ===== */
+
+.job-story {
+    color: var(--soft);
+    font-size: .9375rem;
+    line-height: 1.85;
+    margin-bottom: 1rem;
+    max-width: 52rem;
+}
+
+/* ===== JOB PHOTOS ===== */
+
+.job .stage-photos {
+    max-width: 32rem;
+    margin: .75rem 0 1.25rem;
+    overflow: hidden;
+    border-radius: .875rem;
+}
+
+.job .stage-photos img {
+    border-radius: .875rem;
+    transition: transform .4s ease;
+}
+
+.job .stage-photos:hover img {
+    transform: scale(1.025);
+}
+
+/* ===== JOB RESPONSIBILITIES ===== */
+
+.job-list {
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    padding-left: 0;
+    font-size: .875rem;
+    color: var(--soft);
+    line-height: 1.7;
+    list-style: none;
+}
+
+.job-list li {
+    position: relative;
+    padding-left: 1.4rem;
+}
+
+.job-list li::before {
+    content: "";
+    position: absolute;
+    left: .15rem;
+    top: .65rem;
+    width: .4rem;
+    height: .4rem;
+    border-radius: 50%;
+    background: var(--brand);
+    opacity: .8;
+}
+
+/* ===== TECHNOLOGY CHIPS ===== */
+
+.job-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+    margin-top: 1.25rem;
+}
+
+.job-tech span {
+    display: inline-flex;
+    align-items: center;
+    padding: .4rem .8rem;
+    border-radius: .5rem;
+    background: var(--chip);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    font-size: .75rem;
+    font-weight: 600;
+    transition: all .25s ease;
+}
+
+.job-tech span:hover {
+    color: var(--brand);
+    border-color: var(--brand);
+    background: var(--brand-soft);
+    transform: translateY(-2px);
+}
+
+/* ===== LEARNING / EXPERIENCE ===== */
+
+.job-learn {
+    position: relative;
+    margin-top: 1.25rem;
+    padding: 1rem 1.125rem;
+    border-radius: .875rem;
+    background: var(--chip);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--brand);
+    font-size: .875rem;
+    color: var(--soft);
+    line-height: 1.8;
+    transition: border-color .25s ease;
+}
+
+.job-learn strong {
+    color: var(--heading);
+    font-weight: 700;
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width: 640px) {
+    .timeline {
+        margin-left: .5rem;
+        gap: 2rem;
+    }
+
+    .job {
+        padding: 1rem 1rem 1.25rem 1.5rem;
+    }
+
+    .job-head {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: .5rem;
+    }
+
+    .job-title {
+        font-size: 1.05rem;
+    }
+
+    .job-company {
+        font-size: .825rem;
+    }
+
+    .job-story {
+        font-size: .875rem;
+    }
+
+    .job-list {
+        font-size: .825rem;
+    }
+
+    .job .stage-photos {
+        max-width: 100%;
+    }
+
+    .job:hover {
+        transform: none;
+    }
+}
+
+/* ===== REDUCED MOTION ===== */
+
+@media (prefers-reduced-motion: reduce) {
+    .job,
+    .job-dot,
+    .job-title,
+    .job-tech span,
+    .job .stage-photos img {
+        transition: none;
+    }
+
+    .job:hover,
+    .job-tech span:hover {
+        transform: none;
+    }
+}

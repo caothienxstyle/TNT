@@ -1,0 +1,30 @@
+/* ===== CÁC GIAI ĐOẠN HỌC TẬP ===== */
+.stages{position:relative;display:flex;flex-direction:column;gap:3.5rem;padding-left:2rem}
+.stages::before{content:"";position:absolute;left:calc(.5rem - 1px);top:.5rem;bottom:.5rem;width:2px;background:var(--border)}
+.stage{position:relative;display:grid;gap:1.5rem;align-items:center}
+.stage::before{content:"";position:absolute;left:-2rem;top:.5rem;width:1rem;height:1rem;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--bg)}
+.stage--final::before{background:#10b981}
+
+.stage-label{display:inline-block;padding:.25rem .75rem;border-radius:999px;background:var(--brand-soft);color:var(--brand-soft-text);font-size:.75rem;font-weight:600;margin-bottom:.75rem}
+.stage--final .stage-label{background:#ecfdf5;color:#059669}
+html.dark .stage--final .stage-label{background:rgba(16,185,129,.12);color:#34d399}
+.stage-title{font-weight:700;font-size:1.5rem;color:var(--heading)}
+.stage-desc{color:var(--soft);line-height:1.7;margin-top:.75rem}
+
+.stage-photos{display:block;width:100%;cursor:pointer}
+.stage-photos:focus-visible{outline:2px solid var(--brand);outline-offset:4px;border-radius:1.5rem}
+.stage-photos:disabled{cursor:default}
+.stage-photos img{display:none;width:var(--w,100%);max-width:100%;height:auto;margin:0 auto;border-radius:1.5rem;border:4px solid var(--surface);box-shadow:var(--shadow)}
+.stage-photos img.is-active,
+.stage-photos:not(.is-ready) img:first-of-type{display:block;animation:stage-fade .5s}
+@keyframes stage-fade{from{opacity:0}to{opacity:1}}
+.stage-overlay{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.75rem .25rem 0;color:var(--soft);font-size:.875rem;font-weight:500;text-align:left}
+.stage-count{padding:.125rem .625rem;border-radius:999px;background:var(--brand-soft);color:var(--brand-soft-text);font-size:.75rem;white-space:nowrap}
+
+@media(min-width:900px){
+  .stages{padding-left:0}
+  .stages::before{left:50%;transform:translateX(-50%)}
+  .stage{grid-template-columns:1fr 1fr;gap:4rem}
+  .stage::before{left:50%;top:50%;transform:translate(-50%,-50%)}
+  .stage:nth-child(even) .stage-text{order:2}
+}

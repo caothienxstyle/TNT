@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trần Nhật Thắng | Developer IT</title>
+
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS riêng cho từng phần -->
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/hero.css">
+    <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/skills.css">
+    <link rel="stylesheet" href="css/experience.css">
+    <link rel="stylesheet" href="css/projects.css">
+    <link rel="stylesheet" href="css/contact.css">
+    <link rel="stylesheet" href="css/footer.css">
+    <link rel="stylesheet" href="css/modal.css">
+    <link rel="stylesheet" href="css/thank.css">
+
+    <!-- Khởi tạo theme sớm tránh nhấp nháy giao diện -->
+    <script>
+        try {
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            }
+        } catch (e) {}
+    </script>
+</head>
+<body>
+
+    <!-- ==================== 1. HEADER ==================== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <span class="logo-mark">TNT</span>
+                <span class="logo-text">NhậtThắng<span>.IT</span></span>
+            </a>
+
+            <nav class="nav">
+                <a href="#about">Giới thiệu</a>
+                <a href="#skills">Hành trình</a>
+                <a href="#experience">Thực tập</a>
+                <a href="#thanks">Cảm ơn</a>
+                <a href="#projects">Dự án</a>
+                <a href="#contact">Liên hệ</a>
+            </nav>
+
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" aria-label="Chuyển đổi giao diện sáng tối">
+                    <i class="fa-solid fa-sun icon-sun"></i>
+                    <i class="fa-solid fa-moon icon-moon"></i>
+                </button>
+                <button id="mobile-menu-btn" class="icon-btn menu-btn" aria-label="Mở menu điều hướng">
+                    <i id="mobile-menu-icon" class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu hidden">
+            <a href="#about" class="mobile-link">Giới thiệu</a>
+            <a href="#skills" class="mobile-link">Hành trình</a>
+            <a href="#experience" class="mobile-link">Kinh nghiệm</a>
+            <a href="#projects" class="mobile-link">Dự án</a>
+            <a href="#contact" class="mobile-link">Liên hệ</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== 2. HERO ==================== -->
+        <section class="hero">
+            <div class="hero-glow"></div>
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="pulse-dot"></span>
+                        <span>Chào mừng mọi người đã đến với Thắng</span>
+                    </div>
+                    <p class="hero-hello">Xin chào, mình là</p>
+                    <h1 class="hero-name">TRẦN NHẬT THẮNG</h1>
+                    <h2 class="hero-role">IT DEVELOPER</h2>
+                    <p class="hero-desc">
+                        Mình là sinh viên năm cuối Trường Đại học Hoa Sen. Sau 4 năm đại học, mình đã làm được website, hệ thống quản lý kho, ứng dụng di động bằng Flutter và cả mô hình AI nhận diện món ăn Việt Nam. Hiện mình đang làm IT Developer tại Bệnh viện Đại học Hồng Bàng và vẫn đang học hỏi thêm mỗi ngày.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn--primary"><span>Xem Dự Án</span><i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="hero-social">
+                        <span class="hero-social-label">Kết nối:</span>
+                        <a href="https://github.com/caothienxstyle" target="_blank" rel="noopener noreferrer" aria-label="GitHub" class="social-link"><i class="fa-brands fa-github"></i></a>
+                        <a href="https://web.facebook.com/nhatthang0901" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="social-link"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#contact" aria-label="Gửi tin nhắn cho mình" class="social-link"><i class="fa-regular fa-envelope"></i></a>
+                    </div>
+                </div>
+
+                <div class="portrait">
+                    <div class="portrait-back"></div>
+                    <div class="portrait-frame"></div>
+                    <div class="portrait-photo">
+                        <img src="images/tnt_2.jpg" alt="Ảnh chân dung Trần Nhật Thắng">
+                    </div>
+                    <div class="portrait-badge">
+                        <span class="icon-box"><i class="fa-solid fa-briefcase"></i></span>
+                        <div><small>Hiện đang làm việc tại</small><strong>BV ĐH Hồng Bàng</strong></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 3. ABOUT ==================== -->
+        <section id="about" class="section section--band">
+            <div class="container">
+                <div class="section-head">
+                    <span class="eyebrow">Về bản thân</span>
+                    <h2 class="section-title">CÂU CHUYỆN VỀ BẢN THÂN MÌNH</h2>
+                </div>
+                <div class="about-grid">
+                    <div class="about-text">
+                        <p>Mình làm ra cái web này không phải là để PR bản thân hay gì hết mình chỉ muốn tạo ra cái web này để có thể nói lên quá trình học của mình những cảm xúc những khoảng khắc cô đọng lại trong suốt 4 năm đại học và đây là năm cuối của thời sinh viên của mình.</p>
+                        <p>Nên mình mới tạo ra cái web này nó giống như cái web nhật ký của mình vậy mình muốn kể lại những gì mình đã học được những gì mình đã trải qua trong quá trình học trong suốt 4 năm đại học đó là 1 quá trình không dài tuy nhiên cũng không ngắn, mình đã học được rất nhiều thứ và kiến thức mới có những người bạn mới.</p>
+                    </div>
+
+                    <!-- Album ảnh xếp chồng (JS tạo nội dung bên trong) -->
+                    <div class="deck">
+                        <div id="deck-wrap" class="deck-wrap">
+                            <button type="button" id="deck-stage" class="deck-stage" aria-label="Bấm để lật ảnh tiếp theo"></button>
+                            <p class="deck-hint"><span id="deck-count">1 / 6</span> · Bấm vào ảnh để xem tiếp</p>
+                        </div>
+                        <div id="deck-album" class="deck-album hidden">
+                            <div id="album-grid" class="album-grid"></div>
+                            <div class="deck-reset-wrap">
+                                <button type="button" id="deck-reset" class="deck-reset"><i class="fa-solid fa-rotate-left"></i><span>Xem lại từ đầu</span></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 4. GIAI ĐOẠN HỌC TẬP ==================== -->
+        <section id="skills" class="section">
+            <div class="container">
+                <div class="section-head section-head--center">
+                    <span class="eyebrow">Hành trình 4 năm</span>
+                    <h2 class="section-title">Từ ngày nhập học đến lúc tốt nghiệp</h2>
+                    <p class="section-desc">Ba cột mốc lớn nhất trong quãng đời sinh viên của mình.</p>
+                </div>
+
+                <div class="stages">
+                    <!-- Giai đoạn 1 -->
+                    <article class="stage">
+                        <div class="stage-text">
+                            <span class="stage-label">Bắt đầu</span>
+                            <h3 class="stage-title">Ngày đầu nhập học</h3>
+                            <p class="stage-desc">Lúc này mình được nhận được học bổng và cũng bắt đầu quen những người bạn ở những nơi khác đến học ở trên đại học và chính thức bước vào buổi học đầu tiên trên đang học mang nhiều cảm xúc khó tả</p>
+                        </div>
+                        <button type="button" class="stage-photos" aria-label="Bấm để xem ảnh tiếp theo">
+                            <img src="images/hb_1.JPG" alt="Được nhận học bổng đầu tiên trong đời">
+                            <img src="images/hb_2.JPG" alt="Chụp ảnh cùng mọi người trong ngày nhập học">
+                            <img src="images/hb_3.JPEG" alt="Những người bạn quen đầu tiên khi lên đại học" style="--w:70%">
+                            <span class="stage-overlay"><span class="stage-cap"></span><span class="stage-count"></span></span>
+                        </button>
+                    </article>
+
+                    <!-- Giai đoạn 2 -->
+                    <article class="stage">
+                        <div class="stage-text">
+                            <span class="stage-label">Quá trình học</span>
+                            <h3 class="stage-title">Học, vấp ngã và lớn lên</h3>
+                            <p class="stage-desc">Đây cũng là khoảng thời gian mình được tiếp xúc với những kiến thức, trải nghiệm mới và làm quen với một cuộc sống hoàn toàn khác. Tuy nhiên, vì còn ham chơi, chưa thật sự nghiêm túc trong việc học nên kết quả học tập của mình lúc ấy khá yếu. Có những lúc mình cảm thấy bất lực, mất đi động lực và thậm chí từng nghĩ đến việc nghỉ học vì cảm thấy bản thân không còn đủ khả năng để tiếp tục. Đó là khoảng thời gian mình đầy hoang mang và nghi ngờ chính bản thân mình.Nhưng may mắn thay, trong những lúc mình mệt mỏi và muốn từ bỏ nhất, ba mẹ vẫn luôn ở bên động viên, tiếp thêm cho mình sức mạnh để bước tiếp. Những lời động viên ấy giúp mình dần nhìn nhận lại bản thân và suy nghĩ nghiêm túc hơn về tương lai. Mình không muốn sau này phải hối hận vì những quyết định của hiện tại, càng không muốn làm ba mẹ thất vọng vì niềm tin mà ba mẹ đã dành cho mình.Từ đó, mình bắt đầu tập trung hơn vào việc học, từng bước cải thiện kết quả và thay đổi thái độ của bản thân. Dù không phải là một sinh viên quá xuất sắc, nhưng mình đã dần cải thiện được học lực và trở nên nghiêm túc hơn với con đường mình đã lựa chọn.
+Nhìn lại khoảng thời gian ấy, mình nhận ra rằng sự trưởng thành không chỉ đến từ những thành công mà còn từ những lần vấp ngã và cách mình đứng dậy sau những sai lầm. Mình học được cách sống có trách nhiệm hơn với những quyết định đã đưa ra, những lời đã hứa và những việc mình đã làm. Có thể mình chưa phải là phiên bản tốt nhất của bản thân, nhưng mình vẫn đang cố gắng hoàn thiện mỗi ngày để không phụ lòng ba mẹ và chính mình.
+                        </div>
+                        <button type="button" class="stage-photos" aria-label="Bấm để xem ảnh tiếp theo">
+                            <img src="images/gd2_1.JPEG" alt="Học môn xã hội">
+                            <img src="images/gd2_2.JPEG" alt="Đi về quê để suy nghĩ lại về bản thân">
+                            <img src="images/gd2_3.JPEG" alt="Môn học ma trận và những kiến thức mới mẻ">
+                            <img src="images/gd2_4.JPEG" alt="Học lập trình và những kiến thức mới mẻ">
+                            <img src="images/anh_1.jpg" alt="Buổi học cuối cùng của môn anh văn và những người bạn cùng lớp">
+                            <img src="images/anh_2.jpg" alt="Buổi học cuối của của môn pháp luật đại cương và những người bạn cùng lớp">
+                            <span class="stage-overlay"><span class="stage-cap"></span><span class="stage-count"></span></span>
+                        </button>
+                    </article>
+
+                    <!-- Giai đoạn 3 -->
+                    <article class="stage stage--final">
+                        <div class="stage-text">
+                            <span class="stage-label">Kết quả</span>
+                            <h3 class="stage-title">Học Được-Làm Được</h3>
+                            <p class="stage-desc">Đến lúc này, những kiến thức mình học được trên giảng đường không còn chỉ nằm trên sách vở mà đã dần được áp dụng vào thực tế. Mình đã có thể tự xây dựng website, thực hiện các dự án IoT và từng bước làm quen với nhiều lĩnh vực trong công nghệ thông tin. Dù kiến thức vẫn còn hạn chế, nhưng mỗi khi tự tay tạo ra được một sản phẩm, mình đều cảm thấy vui và tự hào về những gì bản thân đã cố gắng.
+Nhìn lại chặng đường đã qua, từ một người từng mất phương hướng và muốn bỏ cuộc, giờ đây mình đã có thể tạo ra những sản phẩm bằng chính kiến thức và khả năng của mình. Điều đó không chỉ giúp mình tự tin hơn mà còn cho mình thêm động lực để tiếp tục học hỏi, hoàn thiện bản thân và theo đuổi con đường mình đã lựa chọn.
+                            </p>
+                        </div>
+                        <button type="button" class="stage-photos" aria-label="Bấm để xem ảnh tiếp theo">
+
+                            <img src="images/gd3_3.JPG" alt="Chuẩn bị lên báo cáo project cuối kỳ">
+                            <img src="images/gd3_4.JPG" alt="Chuẩn bị bài project cuối kỳ">
+                            <img src="images/gd3_5.JPG" alt="Học code">
+                            <img src="images/gd3_6.JPG" alt="Đi thi giải do nhà trường tổ chức">
+                            <img src="images/gd3_7.JPG" alt="Làm IOT ">
+                            <img src="images/gd3_8.jpg" alt="Làm website">
+               
+                            <span class="stage-overlay"><span class="stage-cap"></span><span class="stage-count"></span></span>
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================== 5. THỰC TẬP & LÀM VIỆC ==================== -->
+        <section id="experience" class="section section--band">
+            <div class="container">
+
+                <!-- SECTION HEADER -->
+                <div class="section-head">
+                    <span class="eyebrow">Hành trình nghề nghiệp</span>
+                    <h2 class="section-title">Nơi mình đã thực tập &amp; làm việc</h2>
+                    <p class="section-desc">
+                        Những trải nghiệm thực tế giúp mình vận dụng kiến thức,
+                        phát triển kỹ năng và từng bước định hình con đường nghề nghiệp.
+                    </p>
+                </div>
+
+                <!-- EXPERIENCE TIMELINE -->
+                <div class="timeline">
+
+                    <!-- ===== CURRENT JOB ===== -->
+                    <article class="job job--current">
+
+                        <span class="job-dot"></span>
+
+                        <div class="job-head">
+                            <h3 class="job-title">IT Developer</h3>
+                            <span class="job-badge">
+                                <span class="status-indicator"></span>
+                                Hiện tại
+                            </span>
+                        </div>
+
+                        <p class="job-company">
+                            <span class="job-type job-type--work">Đang làm việc</span>
+                            Bệnh viện Đại học Hồng Bàng
+                            <span class="job-location">• TP. Hồ Chí Minh</span>
+                        </p>
+
+                        <p class="job-story">
+                            Được làm việc tại môi trường mà mình đã mong muốn là
+                            một trải nghiệm rất ý nghĩa. Đây là cơ hội để mình tiếp
+                            xúc với hệ thống công nghệ thông tin trong lĩnh vực y tế,
+                            vận dụng kiến thức đã học vào thực tế và tích lũy thêm
+                            kinh nghiệm trong quá trình làm việc.
+                        </p>
+
+                        <!-- WORK PHOTOS -->
+                        <button type="button"
+                                class="stage-photos"
+                                aria-label="Xem hình ảnh tại Bệnh viện Đại học Hồng Bàng">
+
+                            <img src="images/kn_3.jpg"
+                                alt="Trải nghiệm làm việc tại Bệnh viện Đại học Hồng Bàng">
+
+                            <span class="stage-overlay">
+                                <span class="stage-cap"></span>
+                                <span class="stage-count"></span>
+                            </span>
+                        </button>
+
+                        <!-- RESPONSIBILITIES -->
+                        <div class="job-subsection">
+                            <h5 class="job-subtitle">Công việc &amp; trải nghiệm</h5>
+
+                            <ul class="job-list">
+                                <li>Hỗ trợ triển khai và kiểm tra các chức năng của hệ thống phần mềm bệnh viện.</li>
+                                <li>Kiểm thử quy trình đăng ký, khám bệnh, hồ sơ bệnh án và thanh toán.</li>
+                                <li>Hỗ trợ người dùng và xử lý các vấn đề kỹ thuật trong quá trình vận hành.</li>
+                            </ul>
+                        </div>
+
+                        <!-- TECHNOLOGIES -->
+                        <div class="job-tech">
+                            <span class="chip">IT Support</span>
+                            <span class="chip">Software Testing</span>
+                            <span class="chip">Hospital Information System</span>
+                        </div>
+
+                        <!-- LEARNING -->
+                        <div class="job-learn">
+                            <strong>Điều mình học được:</strong>
+                            Hiểu hơn về cách vận hành hệ thống công nghệ thông tin
+                            trong môi trường bệnh viện, quy trình kiểm thử phần mềm,
+                            hỗ trợ người dùng và xử lý các tình huống phát sinh
+                            trong thực tế.
+                        </div>
+
+                    </article>
+
+
+                    <!-- ===== INTERNSHIP ===== -->
+                    <article class="job">
+
+                        <span class="job-dot"></span>
+
+                        <div class="job-head">
+                            <h3 class="job-title">Mobile Developer Intern</h3>
+                            <span class="job-badge">Thực tập</span>
+                        </div>
+
+                        <p class="job-company">
+                            <span class="job-type">Thực tập</span>
+                            Công ty TNHH Phần mềm Kỷ Nguyên Số (Derasoft)
+                            <span class="job-location">• TP. Hồ Chí Minh</span>
+                        </p>
+
+                        <p class="job-story">
+                            Mình lựa chọn Derasoft vì muốn có cơ hội áp dụng những
+                            kiến thức đã học vào môi trường làm việc thực tế và
+                            trải nghiệm công việc của một Mobile Developer.
+
+                            Ngày đầu tiên đi thực tập, mình vừa háo hức vừa có chút
+                            lo lắng vì mọi thứ đều còn khá mới mẻ. Tại đây, mình
+                            được các anh có kinh nghiệm hướng dẫn, hỗ trợ làm quen
+                            với Flutter, Dart và quy trình phát triển ứng dụng di động.
+
+                            Đây cũng là khoảng thời gian giúp mình học hỏi thêm
+                            nhiều kiến thức, tích lũy kinh nghiệm và hiểu rõ hơn
+                            về công việc mà mình đang theo đuổi.
+                        </p>
+
+                        <!-- INTERNSHIP PHOTOS -->
+                        <button type="button"
+                                class="stage-photos"
+                                aria-label="Xem hình ảnh trong quá trình thực tập">
+
+                            <img src="images/kn_1.jpeg"
+                                alt="Ngày đầu tiên thực tập tại Derasoft">
+
+                            <img src="images/kn_2.JPG"
+                                alt="Buổi chia tay đội ngũ Mobile App">
+
+                            <span class="stage-overlay">
+                                <span class="stage-cap"></span>
+                                <span class="stage-count"></span>
+                            </span>
+                        </button>
+
+                        <!-- RESPONSIBILITIES -->
+                        <div class="job-subsection">
+                            <h5 class="job-subtitle">Công việc thực hiện</h5>
+
+                            <ul class="job-list">
+                                <li>Tham gia tìm hiểu và phát triển ứng dụng Mobile.</li>
+                                <li>Làm quen với Flutter và ngôn ngữ lập trình Dart.</li>
+                                <li>Xây dựng giao diện và tìm hiểu cấu trúc dự án ứng dụng.</li>
+                                <li>Thực hành xử lý dữ liệu và sửa lỗi trong quá trình phát triển.</li>
+                            </ul>
+                        </div>
+
+                        <!-- TECHNOLOGIES -->
+                        <div class="job-tech">
+                            <span class="chip">Flutter</span>
+                            <span class="chip">Dart</span>
+                            <span class="chip">Mobile Development</span>
+                        </div>
+
+                        <!-- LEARNING -->
+                        <div class="job-learn">
+                            <strong>Mình học được:</strong>
+                            Mình được làm quen và thực hành phát triển ứng dụng di động
+                            với Flutter và Dart, hiểu hơn về cấu trúc dự án, cách xây
+                            dựng giao diện, xử lý dữ liệu và sửa lỗi trong quá trình
+                            lập trình.
+
+                            Bên cạnh kiến thức chuyên môn, mình còn học được cách
+                            làm việc có trách nhiệm, chủ động tìm hiểu và tiếp nhận
+                            góp ý từ người hướng dẫn.
+                        </div>
+
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ==================== 6. LỜI CẢM ƠN ==================== -->
+        <section id="thanks" class="section">
+            <div class="container">
+                <div class="section-head section-head--center">
+                    <span class="eyebrow">Lời cảm ơn</span>
+                    <h2 class="section-title">Cảm ơn những người đã đi cùng mình</h2>
+                    <p class="section-desc">[Một hai câu mở đầu: bốn năm qua mình không đi một mình.]</p>
+                </div>
+
+                <div class="thanks-grid">
+                    <!-- Gia đình (thẻ lớn) -->
+                    <article class="card thanks-card thanks-card--featured">
+                        <button type="button" class="stage-photos" aria-label="Bấm để xem ảnh tiếp theo">
+                            <img src="images/gd_2.JPEG" alt="Ảnh ">
+                            <img src="images/gd_1.JPG" alt="Ảnh 2019">
+                            <span class="stage-overlay"><span class="stage-cap"></span><span class="stage-count"></span></span>
+                        </button>
+                        <div class="thanks-body">
+                            <span class="thanks-role"><i class="fa-solid fa-heart"></i> Gia đình</span>
+                            <h3 class="thanks-name">Gia đình thương yêu</h3>
+Con cảm ơn ba mẹ vì đã luôn tin tưởng, yêu thương và dành những điều tốt đẹp nhất để con có thể từng bước thực hiện ước mơ của mình. Cảm ơn ba mẹ vì đã luôn là chỗ dựa vững chắc, ngay cả trong những lúc con khó khăn và mất phương hướng nhất.
+Anh cũng muốn gửi lời cảm ơn đến thằng em trai thứ hai của anh, vì đã luôn yêu thương, sẻ chia và hy sinh cho anh trong những lúc anh khó khăn nhất.Có lẽ đôi khi con không giỏi thể hiện tình cảm bằng lời nói, nhưng con thật sự biết ơn và trân trọng tất cả những gì gia đình đã dành cho con. Con yêu gia đình mình nhiều lắm! ♥                        </div>
+                    </article>
+
+                    <!-- Thầy cô -->
+                    <article class="card thanks-card">
+                        <button type="button" class="stage-photos" aria-label="Bấm để xem ảnh tiếp theo">
+                            <!-- <img src="images/thaycо_1.jpg" alt="[Chú thích ảnh thầy cô]"> -->
+                            <span class="stage-overlay"><span class="stage-cap"></span><span class="stage-count"></span></span>
+                        </button>
+                        <div class="thanks-body">
+                            <span class="thanks-role"><i class="fa-solid fa-graduation-cap"></i> Thầy cô</span>
+                            <h3 class="thanks-name">Đội ngũ nhân sự giảng viên Trường Đại học Hoa Sen</h3>
+                            <p class="thanks-msg">Em xin gửi lời cảm ơn chân thành đến toàn thể quý thầy cô đã luôn tận tâm giảng dạy, truyền đạt kiến thức và chia sẻ những kinh nghiệm quý báu trong suốt quá trình học tập. Không chỉ giúp em trau dồi kiến thức chuyên môn, thầy cô còn tạo điều kiện để em được thực hành, trải nghiệm và phát triển bản thân. Những bài học cùng sự tận tình của thầy cô sẽ luôn là hành trang quý giá, giúp em tự tin hơn trên con đường học tập và sự nghiệp phía trước.</p>
+                        </div>
+                    </article>
+
+                    <!-- Bạn bè -->
+                    <article class="card thanks-card">
+                        <button type="button" class="stage-photos" aria-label="Bấm để xem ảnh tiếp theo">
+                            <!-- <img src="images/banbe_1.jpg" alt="[Chú thích ảnh bạn bè 1]">
+                            <img src="images/banbe_2.jpg" alt="[Chú thích ảnh bạn bè 2]"> -->
+                            <span class="stage-overlay"><span class="stage-cap"></span><span class="stage-count"></span></span>
+                        </button>
+                        <div class="thanks-body">
+                            <span class="thanks-role"><i class="fa-solid fa-user-group"></i> Bạn bè</span>
+                            <h3 class="thanks-name">Lớp QL23111</h3>
+                            <p class="thanks-msg">Mình cảm thấy thật may mắn khi được đồng hành cùng những người bạn trong lớp QL23111. Mỗi người bạn đều là một mảnh ghép riêng biệt, góp phần tạo nên bức tranh thanh xuân và những ký ức đáng nhớ trong quãng đời sinh viên của mình. Cảm ơn mọi người vì những khoảnh khắc cùng nhau học tập, vui đùa, sẻ chia và giúp đỡ nhau trong những lúc khó khăn. Có thể sau này mỗi người sẽ chọn cho mình một con đường riêng, nhưng mình tin rằng những kỷ niệm dưới mái trường Hoa Sen sẽ luôn là một phần thanh xuân mà mình trân trọng và không bao giờ quên.</p>
+                        </div>
+                    </article>
+
+                    <!-- Người ở nơi thực tập / làm việc -->
+                    <article class="card thanks-card">
+                        <button type="button" class="stage-photos" aria-label="Bấm để xem ảnh tiếp theo">
+                            <!-- <img src="images/dongnghiep_1.jpg" alt="[Chú thích ảnh đồng nghiệp]"> -->
+                            <span class="stage-overlay"><span class="stage-cap"></span><span class="stage-count"></span></span>
+                        </button>
+                        <div class="thanks-body">
+                            <span class="thanks-role"><i class="fa-solid fa-briefcase"></i> Nơi thực tập &amp; làm việc</span>
+                            <h3 class="thanks-name">Các anh chị hướng dẫn mình</h3>
+                            <p class="thanks-msg">Em xin gửi lời cảm ơn chân thành đến các anh chị tại Derasoft đã luôn tận tình hướng dẫn, hỗ trợ và chia sẻ những kinh nghiệm quý báu trong suốt quá trình thực tập. Nhờ đó, em có cơ hội tiếp cận môi trường làm việc thực tế, học hỏi thêm kiến thức và từng bước hoàn thiện kỹ năng chuyên môn.
+
+Bên cạnh đó, em cũng xin chân thành cảm ơn Team CNTT B3 – Bệnh viện Đại học Hồng Bàng đã tin tưởng, tạo cơ hội cho em được làm việc, học hỏi và trải nghiệm trong môi trường công nghệ thông tin thực tế. Cảm ơn các anh chị đã luôn hỗ trợ, chỉ dẫn và giúp em tích lũy thêm nhiều kinh nghiệm quý giá.
+
+Mỗi môi trường, mỗi người em có cơ hội gặp gỡ đều mang đến cho em những bài học riêng. Đây sẽ là những hành trang đáng quý giúp em tự tin hơn và trưởng thành hơn trên con đường sự nghiệp phía trước.</p>
+                        </div>
+                    </article>
+                </div>
+
+                <p class="thanks-end"><i class="fa-solid fa-heart"></i> Cuối cùng, mình xin gửi lời cảm ơn chân thành đến tất cả mọi người, đặc biệt là những người luôn yêu thương, quan tâm, tin tưởng và đồng hành cùng mình trong suốt chặng đường vừa qua. Cảm ơn vì đã luôn ở bên, động viên và tiếp thêm sức mạnh cho mình trong những lúc khó khăn nhất. Mỗi sự giúp đỡ, mỗi lời động viên và mỗi niềm tin mà mọi người dành cho mình đều là nguồn động lực quý giá để mình không ngừng cố gắng và hoàn thiện bản thân. Mình biết rằng bản thân vẫn còn nhiều thiếu sót, nhưng mình sẽ luôn nỗ lực để trở thành phiên bản tốt hơn mỗi ngày, xứng đáng với tình yêu thương và niềm tin mà mọi người đã dành cho mình.
+Cảm ơn vì đã là một phần trong hành trình trưởng thành của mình! ❤️</p>
+            </div>
+        </section>
+
+        <!-- ==================== 7. PROJECTS ==================== -->
+        <section id="projects" class="section">
+            <div class="container">
+                <div class="projects-head">
+                    <div>
+                        <span class="eyebrow">Sản phẩm thực tế</span>
+                        <h2 class="section-title">Dự Án Tiêu Biểu</h2>
+                    </div>
+                    <div class="filters">
+                        <button class="filter-btn is-active" data-filter="all">Tất cả</button>
+                    </div>
+                </div>
+                <div class="projects-grid">
+                    <article class="card project-card" data-category="fullstack">
+                        <div class="project-thumb">
+                            <img src="images/caocuong_1.jpg" alt="Website về Cơ khí Cao Cường">
+                            <span class="project-tag">WEB DEVELOPER</span>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Cơ Khí Cao Cường</h3>
+                            <p class="project-desc">Giới thiệu các sản phẩm cơ khí dân dụng thực tế, mang đến cho khách hàng những mẫu thiết kế đa dạng, chất lượng và phù hợp với nhu cầu sử dụng. Quý khách có thể tham khảo các sản phẩm đã thực hiện để lựa chọn mẫu ưng ý hoặc liên hệ trực tiếp để được tư vấn, thiết kế và gia công theo yêu cầu riêng.</p>
+                            <div class="project-tech"><span class="chip">HTML</span><span class="chip">CSS</span></div>
+                            <div class="project-actions">
+                                <button class="detail-btn" data-project="0"><span>Xem chi tiết</span><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="card project-card" data-category="uiux">
+                        <div class="project-thumb">
+                            <img src="images/kho_1.jpg" alt="Aurora Design System">
+                            <span class="project-tag">FULL STASK</span>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Quản Lý Kho</h3>
+                            <p class="project-desc">Giải pháp quản lý kho hàng thông minh, giúp tối ưu quy trình nhập – xuất – tồn kho, dễ dàng theo dõi số lượng hàng hóa, kiểm soát dữ liệu và tra cứu thông tin nhanh chóng. Mang đến trải nghiệm quản lý tiện lợi, chính xác và minh bạch, góp phần nâng cao hiệu quả hoạt động kinh doanh.</p>
+                            <div class="project-tech"><span class="chip">NestJS</span><span class="chip">React</span><span class="chip">SQL Server</span><span class="chip">Docker</span></div>
+                            <div class="project-actions">
+                                <button class="detail-btn" data-project="1"><span>Xem chi tiết</span><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="card project-card" data-category="fullstack">
+                        <div class="project-thumb">
+                            <img src="images/AI_1.jpg" alt="AI Dự Đoán món ăn">
+                            <span class="project-tag">Junior Machine Learning Engineer</span>
+                        </div>
+                        <div class="project-body">
+                            <h3 class="project-title">Hệ thống AI Dự đoán món ăn</h3>
+                            <p class="project-desc">Hệ thống được xây dựng nhằm nghiên cứu và ứng dụng Deep Learning vào bài toán nhận diện, phân loại các món ăn Việt Nam thông qua hình ảnh.</p>
+                            <div class="project-tech">
+                            <span class="chip">Python</span>
+                            <span class="chip">TensorFlow</span>
+                            <span class="chip">Keras</span>
+                            <span class="chip">NumPy</span>
+                            <span class="chip">Streamlit</span>
+                            <span class="chip">CNN</span>
+                        </div>
+                            <div class="project-actions">
+                                <button class="detail-btn" data-project="2"><span>Xem chi tiết</span><i class="fa-solid fa-arrow-up-right-from-square"></i></button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== 8. CONTACT ==================== -->
+        <section id="contact" class="section section--band">
+            <div class="container contact-grid">
+                <div class="contact-info">
+                    <div>
+                        <span class="eyebrow">Liên hệ</span>
+                        <h2 class="section-title">Hãy để lại lời nhắn cho mình</h2>
+                        <p class="contact-desc">Nếu bạn có cơ hội việc làm, muốn hợp tác làm sản phẩm hoặc đơn giản là muốn trao đổi về công nghệ, cứ để lại lời nhắn nhé. Mình sẽ phản hồi sớm nhất có thể.</p>
+                    </div>
+                    <div class="info-list">
+                        <div class="info-card info-card--split">
+                            <div class="info-main">
+                                <span class="icon-box"><i class="fa-regular fa-envelope"></i></span>
+                                <div><small>Email</small><strong id="contact-email">thang.tn.cv@gmail.com</strong></div>
+                            </div>
+                            <button type="button" class="copy-btn" data-copy-email title="Sao chép Email"><i class="fa-regular fa-copy"></i> Sao chép</button>
+                        </div>
+                        <div class="info-card">
+                            <span class="icon-box"><i class="fa-solid fa-location-dot"></i></span>
+                            <div><small>Địa điểm</small><strong>TP. Hồ Chí Minh, Việt Nam</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="contact-form" class="contact-form" action="https://formspree.io/f/xwlbapjo" method="POST">
+                    <!-- Ô ẩn: tiêu đề email nhận được -->
+                    <input type="hidden" name="_subject" value="Tin nhắn mới từ web portfolio Nhật Thắng">
+                    <!-- Ô bẫy robot: người thật không thấy và không điền -->
+                    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
+
+                    <div class="form-row">
+                        <div class="form-field"><label for="name">Họ và tên *</label><input type="text" id="name" name="name" required placeholder="Nguyễn Văn A"></div>
+                        <div class="form-field"><label for="email">Địa chỉ Email *</label><input type="email" id="email" name="email" required placeholder="email@congty.com"></div>
+                    </div>
+                    <div class="form-field">
+                        <label for="subject">Chủ đề trao đổi</label>
+                        <select id="subject" name="subject">
+                            <option value="Cơ hội tuyển dụng / Hợp tác toàn thời gian">Cơ hội tuyển dụng / Hợp tác toàn thời gian</option>
+                            <option value="Làm sản phẩm / Dự án Freelance">Làm sản phẩm / Dự án Freelance</option>
+                            <option value="Trao đổi chuyên môn khác">Trao đổi chuyên môn khác</option>
+                        </select>
+                    </div>
+                    <div class="form-field"><label for="message">Nội dung tin nhắn *</label><textarea id="message" name="message" rows="4" required placeholder="Chia sẻ ngắn gọn về nhu cầu hoặc dự án của bạn..."></textarea></div>
+                    <button type="submit" id="submit-btn" class="btn btn--primary"><span>Gửi Tin Nhắn</span><i class="fa-solid fa-paper-plane"></i></button>
+                    <div id="form-feedback" class="form-feedback hidden">
+                        <i class="fa-solid fa-circle-check"></i>
+                        <div><strong>Gửi tin nhắn thành công!</strong><small>Cảm ơn bạn đã liên hệ. Mình đã nhận được tin nhắn và sẽ phản hồi qua email sớm nhất có thể.</small></div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== 9. FOOTER ==================== -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">
+                <span class="footer-mark">TNT</span>
+                <span>© 2026 <strong>Trần Nhật Thắng</strong>. Bảo lưu mọi quyền.</span>
+            </div>
+            <div class="footer-links">
+                <a href="#about">Giới thiệu</a>
+                <a href="#experience">Kinh nghiệm</a>
+                <a href="#projects">Dự án</a>
+                <a href="#" class="to-top" aria-label="Lên đầu trang"><i class="fa-solid fa-arrow-up"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL CHI TIẾT DỰ ÁN ==================== -->
+    <div id="project-modal" class="modal">
+        <div class="modal-dialog">
+            <button type="button" class="modal-close" id="modal-close" aria-label="Đóng cửa sổ"><i class="fa-solid fa-xmark"></i></button>
+            <div class="modal-cover"><img id="modal-image" src="" alt="Chi tiết dự án"></div>
+            <div class="modal-body">
+                <div class="modal-meta"><span id="modal-category" class="modal-category"></span><span id="modal-year" class="modal-year"></span></div>
+                <h3 id="modal-title" class="modal-title"></h3>
+                <div class="modal-sections">
+                    <div><h4>Bối cảnh &amp; Thách thức:</h4><p id="modal-challenge"></p></div>
+                    <div><h4>Giải pháp &amp; Vai trò thực hiện:</h4><p id="modal-solution"></p></div>
+                    <div class="modal-impact"><h4>Kết quả đạt được:</h4><p id="modal-impact"></p></div>
+                </div>
+                <p class="modal-label">Công nghệ sử dụng</p>
+                <div id="modal-tags" class="modal-tags"></div>
+                <div id="modal-links" class="modal-links">
+                    <a id="modal-demo-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--primary"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>Xem Dự Án</span></a>
+                    <a id="modal-code-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn--ghost"><i class="fa-brands fa-github"></i><span>Mã nguồn / Case Study</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Toast thông báo -->
+    <div id="toast" class="toast"><div class="toast-inner"><i class="fa-solid fa-circle-check"></i><span id="toast-message">Thông báo</span></div></div>
+
+    <script src="js/projects-data.js"></script>
+    <script src="js/main.js"></script>
+    
+</body>
+</html>
