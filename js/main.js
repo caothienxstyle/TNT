@@ -105,20 +105,37 @@ document.querySelector('[data-copy-email]').addEventListener('click', () => {
 const contactForm = document.getElementById('contact-form');
 const formFeedback = document.getElementById('form-feedback');
 
-contactForm.addEventListener('submit', e => {
-    e.preventDefault();
-    const submitBtn = document.getElementById('submit-btn');
-    const originalHTML = submitBtn.innerHTML;
-    submitBtn.disabled = true;
-    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang gửi...</span>';
-    setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = originalHTML;
-        contactForm.reset();
-        formFeedback.classList.remove('hidden');
-        showToast('Cảm ơn bạn! Tin nhắn đã được gửi thành công.');
-    }, 800);
-});
+if (contactForm) {
+    contactForm.addEventListener('submit', async e => {
+        e.preventDefault();
+        const submitBtn = document.getElementById('submit-btn');
+        const originalHTML = submitBtn.innerHTML;
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Đang gửi...</span>';
+
+        try {
+            const response = await fetch(contactForm.action, {
+                method: 'POST',
+                body: new FormData(contactForm),
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (response.ok) {
+                contactForm.reset();
+                formFeedback.classList.remove('hidden');
+                showToast('Cảm ơn bạn! Tin nhắn đã được gửi thành công.');
+            } else {
+                showToast('Gửi thất bại! Vui lòng kiểm tra lại và thử sau.');
+            }
+        } catch (error) {
+            showToast('Lỗi kết nối mạng! Vui lòng thử lại sau.');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalHTML;
+        }
+    });
+}
 
 // ===== 9. Album ảnh xếp chồng =====
 // Đổi src thành đường dẫn ảnh thật của bạn. Thêm hoặc bớt dòng tùy ý.

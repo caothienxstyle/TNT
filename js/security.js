@@ -1,4 +1,3 @@
-
 /* ==========================================
    PORTFOLIO SECURITY
    Basic DevTools Detection & Keyboard Guard
@@ -20,6 +19,7 @@
     // 1. KEYBOARD PROTECTION
     if (CONFIG.enableKeyboardGuard) {
         document.addEventListener('keydown', (event) => {
+            if (!event.key) return;
             const key = event.key.toLowerCase();
 
             const blocked =

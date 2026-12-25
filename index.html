@@ -625,35 +625,5 @@ Cảm ơn vì đã là một phần trong hành trình trưởng thành của m�
     <script src="js/projects-data.js"></script>
     <script src="js/main.js"></script>
     <script src="js/security.js"></script>
-        <!-- Basic Website Protection -->
-    <script>
-    (() => {
-        'use strict';
-
-        // Chặn phím tắt DevTools
-        document.addEventListener('keydown', (event) => {
-            const key = event.key.toLowerCase();
-
-            const blocked =
-                key === 'f12' ||
-                (event.ctrlKey && event.shiftKey &&
-                    ['i', 'j', 'c'].includes(key)) ||
-                (event.ctrlKey && key === 'u') ||
-                (event.metaKey && event.altKey &&
-                    ['i', 'j', 'c'].includes(key));
-
-            if (blocked) {
-                event.preventDefault();
-                event.stopPropagation();
-            }
-        }, true);
-
-        // Chặn chuột phải
-        document.addEventListener('contextmenu', (event) => {
-            event.preventDefault();
-        }, true);
-
-    })();
-    </script>
-</body>
+    </body>
 </html>
